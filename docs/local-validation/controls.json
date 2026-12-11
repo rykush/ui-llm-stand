@@ -1,0 +1,38 @@
+[
+  {
+    "task": "counter",
+    "control": "positive",
+    "score": 3,
+    "expected": 3
+  },
+  {
+    "task": "counter",
+    "control": "negative",
+    "score": 0,
+    "expected": 0
+  },
+  {
+    "task": "toggle",
+    "control": "positive",
+    "score": 3,
+    "expected": 3
+  },
+  {
+    "task": "toggle",
+    "control": "negative",
+    "score": 0,
+    "expected": 0
+  },
+  {
+    "task": "list",
+    "control": "positive",
+    "score": 3,
+    "expected": 3
+  },
+  {
+    "task": "list",
+    "control": "negative",
+    "score": 0,
+    "expected": 0
+  }
+]

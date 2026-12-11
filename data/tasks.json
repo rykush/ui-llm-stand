@@ -1,0 +1,5 @@
+[
+  {"id":"counter","requirements":["Show a counter initially equal to 0.","Button named Plus adds 1.","Button named Reset resets the value to 0.","Display the current value in an element with id value."]},
+  {"id":"toggle","requirements":["Show a button named Toggle.","The element with id panel is initially hidden.","First click displays the panel with text Details.","Second click hides the panel again."]},
+  {"id":"list","requirements":["Show a text field labelled Item and a button named Add.","List starts empty; list has id items.","Adding text appends it as a list item and clears the input.","Empty text must not create an item."]}
+]

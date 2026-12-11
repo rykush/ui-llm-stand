@@ -1,0 +1,9 @@
+flowchart LR
+ D[JSON requirements] --> P[Prompt builder A/B]
+ P --> L[LLM API or reference fixtures]
+ L --> H[HTML artifacts]
+ H --> E[Isolated Playwright browser]
+ T[Independent expected checks] --> E
+ E --> R[(JSONL / CSV / manifest)]
+ R --> A[Paired block analysis]
+ A --> O[HTML report]

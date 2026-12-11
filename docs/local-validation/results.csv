@@ -1,0 +1,7 @@
+order,rep,task,method,passed,total,score_pct,all_pass,eval_ms,generation_ms,tokens,generation_error,sha256
+1,1,counter,structured,3,3,100.0,1,564.827,,,,410d4f70e4e9b369acf6da73ceb5be9ff58fa28b6245df1f9f82fac95e38fd06
+2,1,counter,plain,3,3,100.0,1,544.316,,,,410d4f70e4e9b369acf6da73ceb5be9ff58fa28b6245df1f9f82fac95e38fd06
+3,1,list,structured,3,3,100.0,1,516.332,,,,db9adcc2c28cf6e395abe4b1f70f025e8df35d0d6d725da608b8167280a4a5c5
+4,1,list,plain,3,3,100.0,1,602.757,,,,db9adcc2c28cf6e395abe4b1f70f025e8df35d0d6d725da608b8167280a4a5c5
+5,1,toggle,plain,3,3,100.0,1,591.32,,,,c886396b0666ec68138dc433d6316000be5948d31bb9951f47a4526618096769
+6,1,toggle,structured,3,3,100.0,1,541.192,,,,c886396b0666ec68138dc433d6316000be5948d31bb9951f47a4526618096769

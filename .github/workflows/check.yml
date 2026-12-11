@@ -1,0 +1,14 @@
+name: Offline stand calibration
+on: [push, pull_request]
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p results && docker compose build
+      - run: RUN_UID=$(id -u) RUN_GID=$(id -g) docker compose run --rm evaluator --mode calibration --reps 1 --out /app/results/ci
+      - run: python3 -c 'import json; d=json.load(open("results/ci/summary.json")); assert d["runs"]==6 and d["delta_pp"]==0 and set(d["mean_scores"].values())=={100.0}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calibration
+          path: results/ci/

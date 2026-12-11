@@ -1,0 +1,18 @@
+{
+  "mode": "calibration",
+  "runs": 30,
+  "repetitions": 5,
+  "mean_scores": {
+    "plain": 100.0,
+    "structured": 100.0
+  },
+  "delta_pp": 0.0,
+  "bootstrap_95_ci_pp": [
+    0.0,
+    0.0
+  ],
+  "one_sided_sign_flip_p": 1.0,
+  "generation_errors": 0,
+  "api_tokens": 0,
+  "note": "A/A on identical reference HTML, not model results"
+}

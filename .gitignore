@@ -1,0 +1,4 @@
+results/
+.env
+*.key
+__pycache__/

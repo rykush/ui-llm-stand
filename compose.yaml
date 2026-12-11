@@ -1,0 +1,20 @@
+services:
+  evaluator:
+    build: .
+    image: ui-llm-stand:0.1.0
+    user: "${RUN_UID:-1000}:${RUN_GID:-1000}"
+    environment:
+      HOME: /tmp
+    network_mode: none
+    cpus: 1.5
+    mem_limit: 1536m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    shm_size: 256m
+    volumes:
+      - ./results:/app/results
+    command: ["--mode", "calibration", "--reps", "5", "--out", "/app/results/demo"]

@@ -1,0 +1,6 @@
+.git
+results
+.env
+*.key
+**/__pycache__
+docs

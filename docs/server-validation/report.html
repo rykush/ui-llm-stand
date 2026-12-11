@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>A/A: калибровка (без LLM)</title><style>body{font:16px system-ui;max-width:960px;margin:40px auto;padding:16px;background:#f6f7fa} table{border-collapse:collapse;width:100%;background:white}td,th{padding:8px;border-bottom:1px solid #ddd}pre{background:white;padding:20px;white-space:pre-wrap}</style><h1>A/A: калибровка (без LLM)</h1><p>Стенд UI-LLM • 30 измерений</p><pre>{
+  &quot;mode&quot;: &quot;calibration&quot;,
+  &quot;runs&quot;: 30,
+  &quot;repetitions&quot;: 5,
+  &quot;mean_scores&quot;: {
+    &quot;plain&quot;: 100.0,
+    &quot;structured&quot;: 100.0
+  },
+  &quot;delta_pp&quot;: 0.0,
+  &quot;bootstrap_95_ci_pp&quot;: [
+    0.0,
+    0.0
+  ],
+  &quot;one_sided_sign_flip_p&quot;: 1.0,
+  &quot;generation_errors&quot;: 0,
+  &quot;api_tokens&quot;: 0,
+  &quot;note&quot;: &quot;A/A on identical reference HTML, not model results&quot;
+}</pre><table><tr><th>Блок</th><th>Задача</th><th>Метод</th><th>Тесты</th><th>Оценка, мс</th></tr><tr><td>1</td><td>counter</td><td>structured</td><td>3/3</td><td>617.772</td></tr><tr><td>1</td><td>counter</td><td>plain</td><td>3/3</td><td>667.837</td></tr><tr><td>1</td><td>list</td><td>structured</td><td>3/3</td><td>653.717</td></tr><tr><td>1</td><td>list</td><td>plain</td><td>3/3</td><td>685.004</td></tr><tr><td>1</td><td>toggle</td><td>plain</td><td>3/3</td><td>643.359</td></tr><tr><td>1</td><td>toggle</td><td>structured</td><td>3/3</td><td>616.167</td></tr><tr><td>2</td><td>counter</td><td>structured</td><td>3/3</td><td>636.622</td></tr><tr><td>2</td><td>list</td><td>structured</td><td>3/3</td><td>604.216</td></tr><tr><td>2</td><td>counter</td><td>plain</td><td>3/3</td><td>698.114</td></tr><tr><td>2</td><td>toggle</td><td>structured</td><td>3/3</td><td>630.025</td></tr><tr><td>2</td><td>list</td><td>plain</td><td>3/3</td><td>583.035</td></tr><tr><td>2</td><td>toggle</td><td>plain</td><td>3/3</td><td>630.534</td></tr><tr><td>3</td><td>toggle</td><td>plain</td><td>3/3</td><td>579.222</td></tr><tr><td>3</td><td>list</td><td>plain</td><td>3/3</td><td>604.313</td></tr><tr><td>3</td><td>counter</td><td>structured</td><td>3/3</td><td>633.655</td></tr><tr><td>3</td><td>counter</td><td>plain</td><td>3/3</td><td>700.942</td></tr><tr><td>3</td><td>toggle</td><td>structured</td><td>3/3</td><td>632.693</td></tr><tr><td>3</td><td>list</td><td>structured</td><td>3/3</td><td>619.927</td></tr><tr><td>4</td><td>list</td><td>plain</td><td>3/3</td><td>646.528</td></tr><tr><td>4</td><td>list</td><td>structured</td><td>3/3</td><td>592.419</td></tr><tr><td>4</td><td>counter</td><td>structured</td><td>3/3</td><td>654.782</td></tr><tr><td>4</td><td>counter</td><td>plain</td><td>3/3</td><td>652.126</td></tr><tr><td>4</td><td>toggle</td><td>structured</td><td>3/3</td><td>590.655</td></tr><tr><td>4</td><td>toggle</td><td>plain</td><td>3/3</td><td>601.797</td></tr><tr><td>5</td><td>toggle</td><td>plain</td><td>3/3</td><td>633.225</td></tr><tr><td>5</td><td>list</td><td>structured</td><td>3/3</td><td>652.541</td></tr><tr><td>5</td><td>counter</td><td>plain</td><td>3/3</td><td>615.737</td></tr><tr><td>5</td><td>toggle</td><td>structured</td><td>3/3</td><td>620.898</td></tr><tr><td>5</td><td>list</td><td>plain</td><td>3/3</td><td>666.517</td></tr><tr><td>5</td><td>counter</td><td>structured</td><td>3/3</td><td>696.313</td></tr></table></html>

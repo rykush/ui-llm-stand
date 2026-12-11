@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-11T02:03:22.900915+00:00",
+  "python": "3.13.5",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "browser": "144.0.7559.96",
+  "playwright": "1.57.0",
+  "git": null,
+  "config": {
+    "version": "0.1.0",
+    "seed": 271,
+    "repetitions": 10,
+    "methods": [
+      "plain",
+      "structured"
+    ],
+    "temperature": 0,
+    "max_tokens": 4096,
+    "timeout_seconds": 90,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "browser_timeout_ms": 2000,
+    "model": "deepseek-flash"
+  },
+  "mode": "calibration",
+  "sha256": {
+    "data/config.json": "c469a070949a071785aa7406a1b6b8bd0201f3552f14069de32320b28d678616",
+    "data/tasks.json": "b96190564528346d02415ae3a9055d3b053cb3db2919607b748d3d3572aa7baf",
+    "fixtures/counter.html": "410d4f70e4e9b369acf6da73ceb5be9ff58fa28b6245df1f9f82fac95e38fd06",
+    "fixtures/list.html": "db9adcc2c28cf6e395abe4b1f70f025e8df35d0d6d725da608b8167280a4a5c5",
+    "fixtures/negative.html": "7a821ebd61dd21e168b239c7dc111fe64ead2c41cd4a90aa423bc525a6e5e9a2",
+    "fixtures/toggle.html": "c886396b0666ec68138dc433d6316000be5948d31bb9951f47a4526618096769",
+    "src/common.py": "a6c54f0d660a9c0ebc90d913a9818bb1937a17b884bbbd4012724852c53a2386",
+    "src/evaluate.py": "a49fa938f0386a1fc6428f521e6012ddaf9305c63a2ba96fc43feb8a48174530",
+    "src/generate.py": "2fec5745f8097ca894b53d8e9cd100a40b8f0df7079df2033a1fc832d1bb8292"
+  }
+}
