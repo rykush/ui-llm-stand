@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "mode": "live",
+    "runs": 60,
+    "repetitions": 10,
+    "mean_scores": {
+      "plain": 88.888889,
+      "structured": 88.888889
+    },
+    "delta_pp": 0.0,
+    "bootstrap_95_ci_pp": [
+      0.0,
+      0.0
+    ],
+    "one_sided_sign_flip_p": 1.0,
+    "generation_errors": 0,
+    "api_tokens": 50080,
+    "note": "fixed dataset; block-level paired analysis"
+  },
+  "aa": {
+    "mode": "calibration",
+    "runs": 30,
+    "repetitions": 5,
+    "mean_scores": {
+      "plain": 100.0,
+      "structured": 100.0
+    },
+    "delta_pp": 0.0,
+    "bootstrap_95_ci_pp": [
+      0.0,
+      0.0
+    ],
+    "one_sided_sign_flip_p": 1.0,
+    "generation_errors": 0,
+    "api_tokens": 0,
+    "note": "A/A on identical reference HTML, not model results"
+  },
+  "controls_ok": true,
+  "cpu_peak_pct_quota": {
+    "n": 60,
+    "mean": 63.370266666666666,
+    "median": 64.77250000000001,
+    "iqr": 9.019999999999996,
+    "min": 31.587,
+    "max": 77.601
+  },
+  "cpu_mean_pct_quota": {
+    "n": 60,
+    "mean": 28.835366666666665,
+    "median": 32.4585,
+    "iqr": 17.132249999999996,
+    "min": 1.613,
+    "max": 45.777
+  },
+  "cpu_throttle_events": 49,
+  "cpu_measured_runs": 60,
+  "generation_latency_ms": {
+    "plain": {
+      "n": 30,
+      "mean": 972.4364333333333,
+      "median": 576.1865,
+      "iqr": 441.5475,
+      "min": 416.008,
+      "max": 5705.36
+    },
+    "structured": {
+      "n": 30,
+      "mean": 1699.9602333333332,
+      "median": 551.5805,
+      "iqr": 449.7645,
+      "min": 437.62,
+      "max": 15988.11
+    }
+  },
+  "block_scores": {
+    "plain": [
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889
+    ],
+    "structured": [
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889,
+      88.888889
+    ]
+  },
+  "by_method": {
+    "plain": {
+      "n": 10,
+      "mean": 88.888889,
+      "median": 88.888889,
+      "iqr": 0.0,
+      "min": 88.888889,
+      "max": 88.888889,
+      "all_pass": 20,
+      "errors": 0
+    },
+    "structured": {
+      "n": 10,
+      "mean": 88.888889,
+      "median": 88.888889,
+      "iqr": 0.0,
+      "min": 88.888889,
+      "max": 88.888889,
+      "all_pass": 20,
+      "errors": 0
+    }
+  },
+  "by_task": {
+    "counter": {
+      "plain": 100.0,
+      "structured": 100.0
+    },
+    "list": {
+      "plain": 66.666667,
+      "structured": 66.666667
+    },
+    "toggle": {
+      "plain": 100.0,
+      "structured": 100.0
+    }
+  },
+  "unknown_token_runs": 0,
+  "warmup_tokens": 844,
+  "first_half_score": 88.888889,
+  "second_half_score": 88.888889,
+  "hypothesis_criteria_met": false
+}
