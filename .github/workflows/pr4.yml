@@ -1,0 +1,18 @@
+name: PR4 offline calibration and analysis
+on: [push, pull_request]
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash run_pr4.sh calibration
+      - run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p=next(pathlib.Path('results').glob('pr4-calibration-*/pr4-summary.json'))
+          r=json.loads(p.read_text()); assert r['controls_ok'] and r['aa']['runs']==30 and r['aa']['delta_pp']==0 and set(r['aa']['mean_scores'].values())=={100.0}
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr4-calibration
+          path: results/pr4-calibration-*/evidence.zip

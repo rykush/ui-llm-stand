@@ -1,0 +1,68 @@
+"""One paid request per scheduled item; no retries, no secret persistence."""
+import argparse, getpass, json, os, re, threading, time, urllib.request, urllib.error
+from pathlib import Path
+from datetime import datetime, timezone
+from common import CONFIG, TASKS, schedule, prompt
+
+def utc(): return datetime.now(timezone.utc).isoformat()
+def dump(p,x): p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
+def cpu():
+    try:
+        d=dict(line.split() for line in Path('/sys/fs/cgroup/cpu.stat').read_text().splitlines()); q,p=Path('/sys/fs/cgroup/cpu.max').read_text().split(); return int(d['usage_usec']),int(d.get('nr_throttled',0)),float(q)/float(p) if q!='max' else float(os.cpu_count() or 1)
+    except (OSError,ValueError,KeyError): return None
+class Sample:
+    def __enter__(self):
+        self.start=cpu(); self.t=time.monotonic(); self.samples=[]; self.stop=threading.Event()
+        def loop():
+            prev=self.start; t=self.t
+            while not self.stop.wait(.25):
+                now=cpu(); nt=time.monotonic()
+                if prev and now: self.samples.append(100*(now[0]-prev[0])/1e6/(nt-t)/now[2])
+                prev,t=now,nt
+        self.thread=threading.Thread(target=loop,daemon=True); self.thread.start(); return self
+    def __exit__(self,*args):
+        self.stop.set(); self.thread.join(); end=cpu(); dt=time.monotonic()-self.t
+        self.metrics={'cpu_mean_pct_of_quota':round(100*(end[0]-self.start[0])/1e6/dt/end[2],3) if end and self.start and dt else None,'cpu_peak_sample_pct_of_quota':round(max(self.samples),3) if self.samples else None,'cpu_sample_count':len(self.samples),'cpu_throttle_events':end[1]-self.start[1] if end and self.start else None}
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('--out',type=Path,required=True); p.add_argument('--reps',type=int,required=True); a=p.parse_args()
+    if not 1<=a.reps<=10: p.error('reps 1..10')
+    plan=schedule(a.reps); model=CONFIG['model']; base='https://api.freepay.space/v1'
+    print(f'Freepay: {model}; {len(plan)} measured requests + 1 warm-up; <= {CONFIG["max_tokens"]} output tokens per request. No retries. Not a monetary hard limit.')
+    if input('Confirm this request budget (YES): ')!='YES': raise SystemExit('Cancelled')
+    key=getpass.getpass('Freepay API key: '); proxy=getpass.getpass('Permitted HTTP proxy URL (blank=direct): ')
+    if not key: raise SystemExit('Missing key')
+    if proxy and not proxy.startswith(('http://','https://')): raise SystemExit('Use HTTP proxy URL')
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({'https':proxy} if proxy else {}),NoRedirect())
+    a.out.mkdir(parents=True,exist_ok=False)
+    def generate(name,task,method):
+        text=prompt(next(t for t in TASKS if t['id']==task),method); payload={'model':model,'messages':[{'role':'user','content':text}],'temperature':CONFIG['temperature'],'max_tokens':CONFIG['max_tokens']}
+        r={'model_requested':model,'prompt':text,'parameters':{k:v for k,v in payload.items() if k!='messages'},'started_at':utc()}; start=time.perf_counter()
+        with Sample() as sample:
+            try:
+                req=urllib.request.Request(base+'/chat/completions',data=json.dumps(payload).encode(),headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+                with opener.open(req,timeout=CONFIG['timeout_seconds']) as res: data=json.loads(res.read(2_000_000))
+                choice=data['choices'][0]; content=choice['message'].get('content'); usage=data.get('usage') or {}
+                r.update(model_returned=data.get('model'),usage=usage,total_tokens=usage.get('total_tokens'),finish_reason=choice.get('finish_reason'),response_id=data.get('id'))
+                if isinstance(content,str) and content.strip():
+                    # Retain exact content; only strip optional outer Markdown fences for evaluation.
+                    (a.out/f'{name}.txt').write_text(content)
+                    content=re.sub(r'^\s*```(?:html)?\s*|\s*```\s*$','',content.strip(),flags=re.I)
+                    (a.out/f'{name}.html').write_text(content)
+                else: r['error']='empty_model_content'
+                if r['finish_reason']=='length': r['error']='output_truncated'
+            except urllib.error.HTTPError as e: r['error']=f'HTTP {e.code}'; r['transport_failure']=True
+            except Exception as e: r['error']=type(e).__name__; r['transport_failure']=True
+        r.update(sample.metrics,generation_ms=round((time.perf_counter()-start)*1000,3),ended_at=utc())
+        dump(a.out/f'{name}.json',r); print(name,r.get('error','OK'),r.get('total_tokens','unknown'),f'{r["generation_ms"]/1000:.1f}s',flush=True)
+        return r
+    warm=generate('warmup','counter','plain')
+    if warm.get('error'): raise SystemExit('Warm-up failed; no measured requests sent.')
+    for i,(rep,task,method) in enumerate(plan,1):
+        print(f'[{i}/{len(plan)}]',end=' ',flush=True)
+        r=generate(f'{rep:02d}-{task}-{method}',task,method)
+        if r.get('transport_failure'): raise SystemExit('Transport failure; partial data retained, no automatic retry.')
+    print('Generation complete. No further API requests.')
+if __name__=='__main__': main()

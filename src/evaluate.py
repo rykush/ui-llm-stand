@@ -44,10 +44,10 @@ def main():
                 checks,_=check(b,(ROOT/f'fixtures/{filename}.html').read_text(),task['id']); score=sum(x['passed'] for x in checks); expected=3 if label=='positive' else 0; calibration.append({'task':task['id'],'control':label,'score':score,'expected':expected}); assert score==expected,(task['id'],label,score)
         (a.out/'controls.json').write_text(json.dumps(calibration,indent=2))
         for index,(rep,task,method) in enumerate(schedule(a.reps),1):
-            name=f'{rep:02d}-{task}-{method}'; path=ROOT/f'fixtures/{task}.html' if a.mode=='calibration' else a.input/f'{name}.html'; gen={}
+            started=datetime.now(timezone.utc).isoformat(); name=f'{rep:02d}-{task}-{method}'; path=ROOT/f'fixtures/{task}.html' if a.mode=='calibration' else a.input/f'{name}.html'; gen={}
             if a.mode=='live': gen=json.loads((a.input/f'{name}.json').read_text())
             checks,ms=check(b,path.read_text(),task) if path.exists() else ([{'test':j,'passed':False,'detail':'missing generated output'} for j in range(1,4)],0)
-            n=sum(c['passed'] for c in checks); row={'order':index,'rep':rep,'task':task,'method':method,'passed':n,'total':3,'score_pct':round(100*n/3,6),'all_pass':int(n==3),'eval_ms':ms,'generation_ms':gen.get('generation_ms'),'tokens':gen.get('total_tokens'),'generation_error':gen.get('error',''),'sha256':sha(path) if path.exists() else None,'checks':checks,'generation_metadata':gen}; raw.append(row); print(f'{index:02d} {name:26} {n}/3 {ms:.0f} ms',flush=True)
+            n=sum(c['passed'] for c in checks); row={'order':index,'rep':rep,'task':task,'method':method,'passed':n,'total':3,'score_pct':round(100*n/3,6),'all_pass':int(n==3),'eval_ms':ms,'generation_ms':gen.get('generation_ms'),'tokens':gen.get('total_tokens'),'generation_error':gen.get('error',''),'sha256':sha(path) if path.exists() else None,'checks':checks,'generation_metadata':gen,'started_at':started,'ended_at':datetime.now(timezone.utc).isoformat()}; raw.append(row); (a.out/'raw.partial.jsonl').open('a').write(json.dumps(row,ensure_ascii=False)+'\n'); print(f'{index:02d} {name:26} {n}/3 {ms:.0f} ms',flush=True)
         b.close()
     (a.out/'raw.jsonl').write_text('\n'.join(json.dumps(r,ensure_ascii=False) for r in raw)+'\n')
     with (a.out/'results.csv').open('w',newline='') as f:
